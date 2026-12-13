@@ -2,6 +2,7 @@
 第8章练习：电商数据处理脚本
 目标：读取模拟销售数据 -> 统计 -> 按品类筛选 -> 保存报告
 说明：本章刻意减少模板，请先自己思考再补全 TODO。
+自检计分：基础题每题1分，进阶题每题2分；本章满分7分。
 """
 
 # ========== 第0步：准备数据文件路径 ==========
@@ -9,7 +10,7 @@ data_file = "mock_sales_data.txt"
 report_file = "sales_report.txt"
 
 
-# ========== 第1步：读取并解析销售数据 ==========
+# ========== 第1步（基础1分）：读取并解析销售数据 ==========
 def load_sales_data(file_path):
     """
     读取销售数据文件，返回 records（列表，元素为字典）
@@ -26,7 +27,7 @@ def load_sales_data(file_path):
     return records
 
 
-# ========== 第2步：计算总体统计 ==========
+# ========== 第2步（基础1分）：计算总体统计 ==========
 def calc_totals(records):
     """
     返回：
@@ -47,7 +48,7 @@ def calc_totals(records):
     return order_count, total_amount, avg_amount
 
 
-# ========== 第3步：按品类筛选 ==========
+# ========== 第3步（基础1分）：按品类筛选 ==========
 def filter_by_category(records, target_category):
     """
     如果 target_category 为空字符串，返回全部 records。
@@ -61,7 +62,7 @@ def filter_by_category(records, target_category):
     return filtered
 
 
-# ========== 第4步：生成报告文本 ==========
+# ========== 第4步（进阶2分）：生成报告文本 ==========
 def build_report(all_records, selected_records, category):
     all_count, all_total, all_avg = calc_totals(all_records)
     sel_count, sel_total, sel_avg = calc_totals(selected_records)
@@ -85,7 +86,7 @@ def build_report(all_records, selected_records, category):
     return "\n".join(lines)
 
 
-# ========== 第5步：保存报告 ==========
+# ========== 第5步（进阶2分）：保存报告 ==========
 def save_report(file_path, content):
     # TODO 15: 以写入模式 + utf-8 编码保存 content 到 file_path
     pass
